@@ -7,13 +7,158 @@
 <meta name="description" content="Invitation aux noces d'or de Edmond et Yolande – Samedi 2 janvier 2027, Bondoukou.">
 <meta property="og:title" content="Invitation aux noces d'or de Edmond et Yolande">
 <meta property="og:image" content="affiche.webp">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-html,body{margin:0;background:#f3e6c4}
-body{min-height:100vh;display:flex;justify-content:center;align-items:flex-start}
-img{display:block;width:100%;max-width:760px;height:auto}
+:root{--br:#5a3510;--br2:#8a5a1c;--gold:#c9a24a;--gold2:#e8cf8a;--iv:#fffaf0;--enc:#4a2d0e}
+*{box-sizing:border-box}
+body{margin:0;font-family:Poppins,sans-serif;color:var(--enc);background:linear-gradient(180deg,#f6e7c0,#fff6dc 50%,#f1dca0);min-height:100vh;display:flex;justify-content:center;padding:14px 10px 40px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{width:100%;max-width:460px}
+.poster{position:relative;border-radius:22px;overflow:hidden;border:3px solid var(--gold);box-shadow:0 0 0 5px rgba(232,207,138,.35),0 18px 40px rgba(122,84,20,.35);background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);transform:translateX(-120%);animation:shine 5s ease-in-out 2s infinite;pointer-events:none}
+@keyframes shine{to{transform:translateX(120%)}}
+.loc{display:block;margin-top:14px;padding:14px;border-radius:999px;border:2px solid var(--br);background:#fff;color:var(--br);font-weight:600;font-size:15.5px;text-decoration:none;text-align:center}
+.rsvp{margin-top:14px;background:#fff;border-radius:26px;padding:24px;border:2px solid var(--gold2);box-shadow:0 10px 24px rgba(122,84,20,.2)}
+h2{font-family:'Playfair Display',serif;font-size:22px;margin:0 0 6px;color:var(--br);text-align:center;font-weight:700}
+.dl{margin:0 0 6px;text-align:center;font-size:13.5px;background:#fbf0cf;border-radius:12px;padding:8px 10px}
+label{display:block;font-size:13px;font-weight:500;margin:12px 0 5px}
+input[type=text],select,textarea{width:100%;padding:12px 14px;border-radius:14px;border:1.5px solid var(--gold2);background:#fffdf7;color:var(--enc);font:inherit;font-size:16px}
+.choice{display:flex;gap:10px}
+.choice label{flex:1;margin:0;cursor:pointer}
+.choice input{position:absolute;opacity:0}
+.choice span{display:block;text-align:center;padding:11px 6px;border-radius:14px;border:1.5px solid var(--gold2);background:#fff;font-size:14px;font-weight:500}
+.choice input:checked+span{background:var(--br);border-color:var(--br);color:#fff}
+.choice input:focus-visible+span{outline:3px solid var(--gold)}
+.btn{display:block;text-align:center;margin-top:18px;padding:15px;border-radius:999px;background:linear-gradient(135deg,#b8862b,var(--br));color:#fff;font-weight:600;font-size:16.5px;text-decoration:none}
+button.btn{width:100%;border:0;font-family:inherit;cursor:pointer}
+.btn.off{opacity:.4;pointer-events:none}
+.merci{text-align:center;padding:10px 4px}.merci .big{font-size:44px;margin:0}.merci p{margin:8px 0;font-size:15px;line-height:1.6}.merci button{background:none;border:0;color:var(--br2);text-decoration:underline;font:inherit;font-size:13px;cursor:pointer;margin-top:6px}
+.foot{font-size:12.5px;margin:10px 0 0;text-align:center;font-weight:300}
+.intro{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px;color:var(--br);background:radial-gradient(circle at 50% 38%,#fffdf3,#f6e3a8 60%,#d9b45a);transition:opacity .9s,visibility .9s}
+.intro.gone{opacity:0;visibility:hidden}
+.intro .big{width:56%;max-width:230px;animation:bob 3.2s ease-in-out infinite;filter:drop-shadow(0 0 14px rgba(201,162,74,.8))}
+@keyframes bob{50%{transform:translateY(-14px) scale(1.04)}}
+.intro p{margin:0;font-weight:400;font-size:15px}
+.intro h3{font-family:'Dancing Script',cursive;font-weight:600;font-size:46px;color:var(--br);margin:0;line-height:1.15}
+.intro .or{font-family:'Playfair Display',serif;font-weight:700;font-size:30px;color:#a87a1c;letter-spacing:.04em}
+.intro button{margin-top:14px;border:0;font:inherit;font-weight:600;font-size:17px;color:#fff;padding:15px 30px;border-radius:999px;background:linear-gradient(135deg,#b8862b,var(--br));animation:pulse 1.8s ease-in-out infinite;cursor:pointer}
+@keyframes pulse{50%{transform:scale(1.07);box-shadow:0 0 26px rgba(201,162,74,.9)}}
+@keyframes rise{from{opacity:0;transform:translateY(30px) scale(.94)}to{opacity:1;transform:none}}
+.open .poster{animation:rise 1.4s .2s both}
+.open .loc{animation:rise .9s 1.6s both}
+.open .rsvp{animation:rise .9s 2.1s both}
+.petal{position:fixed;top:-20px;width:10px;height:14px;border-radius:70% 0 70% 0;pointer-events:none;z-index:5;opacity:.85;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(40px,110vh) rotate(540deg)}}
 </style>
 </head>
 <body>
-<img src="affiche.webp" alt="Invitation aux noces d'or de Edmond et Yolande – Samedi 2 janvier 2027, Centre d'Accueil Missionnaire Catholique Botogoni, Bondoukou">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e2a0"/><stop offset=".5" stop-color="#c9a24a"/><stop offset="1" stop-color="#8f6b1f"/></linearGradient>
+    <g id="rings">
+      <circle cx="38" cy="50" r="26" fill="none" stroke="url(#gd)" stroke-width="7"/>
+      <circle cx="62" cy="50" r="26" fill="none" stroke="url(#gd)" stroke-width="7"/>
+      <path d="M50 24.5a26 26 0 0 1 0 51" fill="none" stroke="url(#gd)" stroke-width="7"/>
+      <path d="M62 14l5 7-5 7-5-7z" fill="#fff" stroke="#c9a24a" stroke-width="1.5"/>
+    </g>
+  </defs>
+</svg>
+<div class="intro" id="intro">
+  <svg class="big" viewBox="0 0 100 100" aria-hidden="true"><use href="#rings"/></svg>
+  <p>Une invitation pleine d'amour et de foi vous attend…</p>
+  <h3>Edmond &amp; Yolande</h3>
+  <p>vous convient à la célébration de leurs</p>
+  <div class="or">NOCES D'OR</div>
+  <button type="button" id="open">Ouvrir l'invitation 💌</button>
+</div>
+<div class="wrap">
+  <div class="poster">
+    <img src="affiche.webp" alt="Invitation aux noces d'or de Edmond et Yolande – Samedi 2 janvier 2027, Messe de reconnaissance à Dieu à 11h, réception et festivités à 14h, Centre d'Accueil Missionnaire Catholique Botogoni, Bondoukou">
+  </div>
+  <a class="loc" id="loc" href="#" target="_blank" rel="noopener">📍 Voir la localisation</a>
+  <section class="rsvp">
+    <h2>Serez-vous des nôtres ? 💞</h2>
+    <div id="merci" class="merci" hidden></div>
+    <div id="form">
+    <p class="dl" id="dl"></p>
+    <label for="n">Votre nom</label>
+    <input type="text" id="n" autocomplete="name" placeholder="Ex : Awa Koné">
+    <label>Votre réponse</label>
+    <div class="choice">
+      <label><input type="radio" name="r" value="oui" checked><span>🎉 Je viens</span></label>
+      <label><input type="radio" name="r" value="non"><span>💌 Je ne pourrai pas être présent(e)</span></label>
+    </div>
+    <div id="oui-wrap">
+      <label for="part">Je serai présent(e)</label>
+      <select id="part"><option value="messe_reception">à la messe et à la réception</option><option value="messe">à la messe seulement</option><option value="reception">à la réception seulement</option></select>
+      <label for="nb">Nombre de personnes (vous inclus(e))</label>
+      <select id="nb"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+    </div>
+    <button type="button" class="btn off" id="go">Valider ma réponse</button>
+    <p class="foot" id="foot">Entrez votre nom pour valider.</p>
+    </div>
+  </section>
+</div>
+<script>
+var CFG={maps:"https://maps.app.goo.gl/B9wxn3iM1XDqdR2LA?g_st=aw",limite:"2026-12-26T23:59:59",limiteTexte:"26 décembre 2026",
+  url:"https://ysguffwfycaonvrpydlz.supabase.co",key:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlzZ3VmZndmeWNhb252cnB5ZGx6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5Mzc0MDUsImV4cCI6MjExMjUxMzQwNX0.NM0m33eiqzgga9vAtz8Bj9OtKF2unw3qOayLdjK74-A"};
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  $("loc").href=CFG.maps;
+  $("dl").innerHTML="⏳ Merci de confirmer votre présence avant le <b></b>";
+  $("dl").querySelector("b").textContent=CFG.limiteTexte;
+  var cols=["#e8cf8a","#c9a24a","#fff3c4","#f6e2a0"],body=document.body;
+  for(var i=0;i<14;i++){var p=document.createElement("i");p.className="petal";p.style.left=(Math.random()*100)+"%";p.style.background=cols[i%4];p.style.animationDuration=(9+Math.random()*8)+"s";p.style.animationDelay=(-Math.random()*12)+"s";body.appendChild(p)}
+  var envoi=false;
+  function clos(){return CFG.limite&&new Date()>new Date(CFG.limite)}
+  function maj(){
+    var nom=$("n").value.trim();
+    var oui=document.querySelector('input[name=r]:checked').value==="oui";
+    $("oui-wrap").style.display=oui?"block":"none";
+    if(clos())$("dl").textContent="Le délai de confirmation est dépassé.";
+    var ok=nom.length>1&&!clos()&&!envoi;
+    $("go").classList.toggle("off",!ok);
+    $("foot").textContent=clos()?"":(ok||envoi?"":"Entrez votre nom pour valider.");
+  }
+  function merci(nom,oui){
+    var m=$("merci");m.innerHTML="";
+    var a=document.createElement("p");a.className="big";a.textContent=oui?"🎉":"💌";
+    var b=document.createElement("p");
+    var s=document.createElement("b");s.textContent=nom;
+    b.appendChild(document.createTextNode("Merci "));b.appendChild(s);
+    b.appendChild(document.createTextNode(oui?" ! Votre présence est bien confirmée. Nous avons hâte de partager ce moment avec vous."
+      :". Votre réponse a bien été enregistrée. Merci d'avoir répondu à notre invitation."));
+    var c=document.createElement("button");c.type="button";c.textContent="Modifier ma réponse";
+    c.addEventListener("click",function(){m.hidden=true;$("form").hidden=false;maj()});
+    m.appendChild(a);m.appendChild(b);m.appendChild(c);
+    $("form").hidden=true;m.hidden=false;
+  }
+  function valider(){
+    var nom=$("n").value.trim();
+    var oui=document.querySelector('input[name=r]:checked').value==="oui";
+    if(nom.length<2||clos()||envoi)return;
+    envoi=true;$("go").textContent="Envoi en cours…";maj();
+    var ctl=new AbortController();var timer=setTimeout(function(){ctl.abort()},15000);
+    fetch(CFG.url+"/rest/v1/rpc/noces_ajouter_reponse",{method:"POST",signal:ctl.signal,
+      headers:{"Content-Type":"application/json",apikey:CFG.key,Authorization:"Bearer "+CFG.key},
+      body:JSON.stringify({p_nom:nom,p_vient:oui,p_part:oui?$("part").value:null,p_nb:oui?parseInt($("nb").value,10):0})})
+    .then(function(r){clearTimeout(timer);
+      if(r.ok){merci(nom,oui);return}
+      return r.json().catch(function(){return {}}).then(function(e){
+        $("foot").textContent=(e.message&&/délai/i.test(e.message))?"Le délai de confirmation est dépassé.":"Un problème est survenu. Merci de réessayer dans un instant."})})
+    .catch(function(){clearTimeout(timer);$("foot").textContent="Envoi impossible. Vérifiez votre connexion et réessayez."})
+    .then(function(){envoi=false;$("go").textContent="Valider ma réponse";if(!$("form").hidden){var f=$("foot").textContent;maj();if(f)$("foot").textContent=f}});
+  }
+  document.querySelectorAll("input,select").forEach(function(e){e.addEventListener("input",maj);e.addEventListener("change",maj)});
+  $("go").addEventListener("click",valider);
+  $("open").addEventListener("click",function(){
+    $("intro").classList.add("gone");
+    document.body.classList.add("open");
+    window.scrollTo(0,0);
+  });
+  maj();
+})();
+</script>
 </body>
 </html>
