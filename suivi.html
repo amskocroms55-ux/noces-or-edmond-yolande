@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Suivi des réponses – Noces d'or Edmond et Yolande</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--br:#5a3510;--gold:#c9a24a;--gold2:#e8cf8a;--enc:#4a2d0e;--ok:#2e7d32;--ko:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;font-family:Poppins,sans-serif;color:var(--enc);background:linear-gradient(180deg,#f6e7c0,#fff6dc 50%,#f1dca0);min-height:100vh;padding:16px 12px 40px}
+.wrap{max-width:900px;margin:0 auto}
+h1{font-family:'Playfair Display',serif;font-size:24px;color:var(--br);text-align:center;margin:8px 0 2px}
+.sub{text-align:center;font-size:13px;font-weight:300;margin:0 0 16px}
+.card{background:#fff;border:2px solid var(--gold2);border-radius:22px;padding:20px;box-shadow:0 10px 24px rgba(122,84,20,.18);margin-bottom:14px}
+label{display:block;font-size:13px;font-weight:500;margin:0 0 6px}
+input[type=password],input[type=search]{width:100%;padding:12px 14px;border-radius:14px;border:1.5px solid var(--gold2);background:#fffdf7;color:var(--enc);font:inherit;font-size:16px}
+.btn{border:0;font:inherit;font-weight:600;font-size:15px;color:#fff;padding:12px 20px;border-radius:999px;background:linear-gradient(135deg,#b8862b,var(--br));cursor:pointer}
+.btn.sec{background:#fff;color:var(--br);border:2px solid var(--br)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>input{flex:1;min-width:180px}
+.err{color:var(--ko);font-size:13.5px;margin:10px 0 0;min-height:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+.stat{background:#fffdf7;border:1.5px solid var(--gold2);border-radius:16px;padding:12px;text-align:center}
+.stat b{display:block;font-family:'Playfair Display',serif;font-size:28px;color:var(--br)}
+.stat span{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:500}
+.tw{overflow-x:auto;border-radius:14px;border:1.5px solid var(--gold2)}
+table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}
+th,td{padding:10px 12px;text-align:left;white-space:nowrap}
+th{background:#fbf0cf;font-size:12px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;user-select:none}
+tr+tr td{border-top:1px solid #f0e3bd}
+.pv{color:var(--ok);font-weight:600}.pa{color:var(--ko);font-weight:600}
+.empty{text-align:center;padding:22px;font-weight:300}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.muted{font-size:12.5px;font-weight:300}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Suivi des réponses</h1>
+  <p class="sub">Noces d'or – Edmond &amp; Yolande · Samedi 2 janvier 2027</p>
+
+  <section class="card" id="login">
+    <label for="code">Code d'accès</label>
+    <form class="row" id="f">
+      <input type="password" id="code" autocomplete="current-password" placeholder="Entrez le code" required>
+      <button class="btn" id="ok" type="submit">Afficher les réponses</button>
+    </form>
+    <p class="err" id="err" role="alert"></p>
+  </section>
+
+  <section id="app" hidden>
+    <div class="stats" id="stats"></div>
+    <div class="card">
+      <div class="top">
+        <input type="search" id="q" placeholder="Rechercher un nom…" style="max-width:280px">
+        <div class="row">
+          <button class="btn sec" id="rf" type="button">↻ Actualiser</button>
+          <button class="btn" id="xl" type="button">⬇ Exporter en Excel</button>
+        </div>
+      </div>
+      <div class="tw"><table id="t"><thead><tr>
+        <th data-k="n">N°</th><th data-k="cree_le">Date</th><th data-k="nom">Nom</th>
+        <th data-k="rep">Réponse</th><th data-k="part">Participation</th><th data-k="nb">Personnes</th>
+      </tr></thead><tbody></tbody></table></div>
+      <p class="muted" id="maj" style="margin:10px 0 0"></p>
+    </div>
+  </section>
+</div>
+
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<script>
+var CFG={url:"https://ysguffwfycaonvrpydlz.supabase.co",key:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlzZ3VmZndmeWNhb252cnB5ZGx6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5Mzc0MDUsImV4cCI6MjExMjUxMzQwNX0.NM0m33eiqzgga9vAtz8Bj9OtKF2unw3qOayLdjK74-A"};
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var PART={messe_reception:"Messe et réception",messe:"Messe seulement",reception:"Réception seulement"};
+  var code="",rows=[],sortK="cree_le",sortDir=-1;
+
+  function fmt(d){return new Date(d).toLocaleString("fr-FR",{timeZone:"Africa/Abidjan",day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"})}
+  function norm(r,i){return{n:i+1,cree_le:r.cree_le,date:fmt(r.cree_le),nom:r.nom,rep:r.vient?"Présent(e)":"Absent(e)",vient:r.vient,
+    part:r.vient?(PART[r.participation]||"—"):"—",nb:r.nb_personnes}}
+
+  function charger(){
+    $("err").textContent="";$("ok").disabled=true;$("rf").disabled=true;
+    var ctl=new AbortController();var t=setTimeout(function(){ctl.abort()},15000);
+    return fetch(CFG.url+"/rest/v1/rpc/noces_lister_reponses",{method:"POST",signal:ctl.signal,
+      headers:{"Content-Type":"application/json",apikey:CFG.key,Authorization:"Bearer "+CFG.key},
+      body:JSON.stringify({p_code:code})})
+    .then(function(r){clearTimeout(t);
+      if(r.ok)return r.json();
+      return r.json().catch(function(){return{}}).then(function(e){
+        var m=String(e.message||"");throw new Error(/code|accès|acces|invalid|incorrect/i.test(m)||r.status===400||r.status===401||r.status===403?"Code incorrect.":"Un problème est survenu. Réessayez.")})})
+    .then(function(d){
+      rows=d.slice().sort(function(a,b){return new Date(a.cree_le)-new Date(b.cree_le)}).map(norm);
+      $("login").hidden=true;$("app").hidden=false;
+      $("maj").textContent="Mis à jour le "+fmt(new Date());
+      rendre();
+    })
+    .catch(function(e){
+      code=rows.length?code:"";
+      $("err").textContent=e.name==="AbortError"?"Connexion trop lente. Réessayez.":(e.message==="Failed to fetch"?"Connexion impossible.":e.message);
+      if(rows.length){alert($("err").textContent)}
+    })
+    .then(function(){$("ok").disabled=false;$("rf").disabled=false});
+  }
+
+  function stats(){
+    var v=rows.filter(function(r){return r.vient});
+    var pers=v.reduce(function(s,r){return s+r.nb},0);
+    var messe=v.filter(function(r){return r.part!=="Réception seulement"}).reduce(function(s,r){return s+r.nb},0);
+    var rec=v.filter(function(r){return r.part!=="Messe seulement"}).reduce(function(s,r){return s+r.nb},0);
+    return[["Réponses",rows.length],["Présents (réponses)",v.length],["Absents",rows.length-v.length],
+      ["Personnes attendues",pers],["À la messe",messe],["À la réception",rec]];
+  }
+
+  function rendre(){
+    $("stats").innerHTML=stats().map(function(s){return'<div class="stat"><b>'+s[1]+'</b><span>'+s[0]+'</span></div>'}).join("");
+    var q=$("q").value.trim().toLowerCase();
+    var list=rows.filter(function(r){return!q||r.nom.toLowerCase().indexOf(q)>-1}).sort(function(a,b){
+      var x=a[sortK],y=b[sortK];if(sortK==="cree_le"){x=new Date(x);y=new Date(y)}
+      return(x>y?1:x<y?-1:0)*sortDir});
+    var tb=document.querySelector("#t tbody");tb.innerHTML="";
+    if(!list.length){var tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=6;td.className="empty";td.textContent="Aucune réponse.";tr.appendChild(td);tb.appendChild(tr);return}
+    list.forEach(function(r){
+      var tr=document.createElement("tr");
+      [r.n,r.date,r.nom,r.rep,r.part,r.vient?r.nb:0].forEach(function(v,i){
+        var td=document.createElement("td");td.textContent=v;
+        if(i===3)td.className=r.vient?"pv":"pa";tr.appendChild(td)});
+      tb.appendChild(tr)});
+  }
+
+  function exporter(){
+    if(typeof XLSX==="undefined"){alert("Le module Excel n'a pas pu se charger. Vérifiez la connexion et rechargez la page.");return}
+    var data=[["N°","Date de réponse","Nom","Réponse","Participation","Nombre de personnes"]];
+    rows.forEach(function(r){data.push([r.n,r.date,r.nom,r.rep,r.part,r.vient?r.nb:0])});
+    var ws=XLSX.utils.aoa_to_sheet(data);
+    ws["!cols"]=[{wch:5},{wch:18},{wch:32},{wch:13},{wch:22},{wch:20}];
+    ws["!autofilter"]={ref:"A1:F"+data.length};
+    var res=[["Noces d'or – Edmond & Yolande","Samedi 2 janvier 2027"],[],["Indicateur","Valeur"]].concat(stats());
+    var ws2=XLSX.utils.aoa_to_sheet(res);ws2["!cols"]=[{wch:30},{wch:24}];
+    var wb=XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb,ws,"Réponses");XLSX.utils.book_append_sheet(wb,ws2,"Résumé");
+    var d=new Date().toISOString().slice(0,10);
+    XLSX.writeFile(wb,"reponses-noces-or-"+d+".xlsx");
+  }
+
+  $("f").addEventListener("submit",function(e){e.preventDefault();code=$("code").value;if(code)charger()});
+  $("rf").addEventListener("click",charger);
+  $("xl").addEventListener("click",exporter);
+  $("q").addEventListener("input",rendre);
+  document.querySelectorAll("th[data-k]").forEach(function(th){th.addEventListener("click",function(){
+    var k=th.getAttribute("data-k");sortDir=(sortK===k)?-sortDir:1;sortK=k;rendre()})});
+})();
+</script>
+</body>
+</html>
